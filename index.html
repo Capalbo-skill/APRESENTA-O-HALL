@@ -192,7 +192,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:6;display:grid;grid-template-
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
 
 /* celular: símbolo mais afastado do nome (~32px à direita), entre o contador de abas e o menu do navegador */
-@media (max-width:760px){.brand-sym{margin-left:44px}}
+@media (max-width:760px){.brand{white-space:nowrap}.brand-sym{margin-left:44px}} /* nome numa linha só */
 /* ===== celular: flechas numa barra embaixo, título no meio delas, conteúdo entre o Voltar e a barra ===== */
 @media (max-width:760px){
   .next,.prev{top:auto;bottom:20px;margin-top:0;width:52px;height:52px}
@@ -200,16 +200,18 @@ header{position:fixed;top:0;left:0;right:0;z-index:6;display:grid;grid-template-
   .slide-title,.page-title,.spec-title{top:auto;bottom:20px;left:80px;right:80px;width:auto;max-width:none;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:22px;line-height:1.1}
   /* Moodboard logo abaixo da imagem (62.48vw = metade da altura dela, 1402/1122, ocupando a largura toda) */
   .slide-title{top:calc(50% + 62.48vw - 4px);bottom:auto}
-  /* Resultado esperado: centralizado logo acima da foto (--hh = metade da altura dela com a largura toda) */
-  .page-title{top:auto;bottom:calc(50% + var(--hh,37.5vw) + 12px);left:16px;right:16px;min-height:0}
-  /* contato: Voltar menor (só no celular e só nesta página) */
-  .contacting .flow-back{font-size:14px;line-height:20px;padding:10px 30px}
-  .contacting .flow-back .flow-a{width:16px;height:16px}
-  .contacting .flow-back .flow-out{right:14px}.contacting .flow-back:hover .flow-in{left:14px}
-  .contacting .flow-back .flow-t{transform:translateX(-11px)}.contacting .flow-back:hover .flow-t{transform:translateX(11px)}
+  /* Resultado esperado: mesma altura em todas as fotos = logo acima de uma foto 4:3 (37.5vw = metade da altura dela) */
+  .page-title{top:auto;bottom:calc(50% + 37.5vw + 12px);left:16px;right:16px;min-height:0}
+  /* Voltar menor em todas as páginas (só no celular) */
+  .flow-back{font-size:14px;line-height:20px;padding:10px 30px}
+  .flow-back .flow-a{width:16px;height:16px}
+  .flow-back .flow-out{right:14px}.flow-back:hover .flow-in{left:14px}
+  .flow-back .flow-t{transform:translateX(-11px)}.flow-back:hover .flow-t{transform:translateX(11px)}
   /* contato: foto da Gracielle como avatar redondo, à direita do nome */
   .ct-photo{display:block;top:58px;right:16px;transform:none;width:72px;aspect-ratio:1}
   .ct-photo::before,.ct-photo::after{display:none}
+  /* Especificações: no topo, à direita do Voltar e na mesma altura dele */
+  .spec-title{top:16px;bottom:auto;left:auto;right:16px;min-height:42px;justify-content:flex-end;text-align:right}
   .spec{grid-template-rows:auto auto;align-content:center;gap:28px;padding:88px 16px 96px}
   .spec figure{align-items:stretch}
   .spec img{width:100%;height:auto;max-height:calc((100vh - 280px) / 2)}
@@ -327,7 +329,7 @@ back.addEventListener('click',()=>{
 });
 // flechas: moodboard (0) ↔ páginas seguintes
 const pages=[...document.querySelectorAll('.page')]; let cur=0;
-const show=n=>{cur=n;const im=pages[n-1];if(im&&im.dataset.hw)document.body.style.setProperty('--hw',im.dataset.hw);else if(im&&im.naturalWidth){document.body.style.setProperty('--hw',im.naturalWidth/im.naturalHeight*50+'vh');document.body.style.setProperty('--hh',im.naturalHeight/im.naturalWidth*50+'vw')}document.body.classList.toggle('specs',!!im&&im.classList.contains('spec'));document.body.classList.toggle('contacting',!!im&&im.classList.contains('contact'));document.dispatchEvent(new CustomEvent('pagechange',{detail:im}));
+const show=n=>{cur=n;const im=pages[n-1];if(im&&im.dataset.hw)document.body.style.setProperty('--hw',im.dataset.hw);else if(im&&im.naturalWidth)document.body.style.setProperty('--hw',im.naturalWidth/im.naturalHeight*50+'vh');document.body.classList.toggle('specs',!!im&&im.classList.contains('spec'));document.body.classList.toggle('contacting',!!im&&im.classList.contains('contact'));document.dispatchEvent(new CustomEvent('pagechange',{detail:im}));
   // especificações: flechas coladas nas amostras (a 32px), como nas fotos
   const nx=document.querySelector('.next'),pv=document.querySelector('.prev');
   if(im&&im.classList.contains('spec')){const r=im.querySelector('img').getBoundingClientRect();nx.style.left=Math.min(r.right+32,innerWidth-72)+'px';pv.style.left=Math.max(r.left-88,16)+'px'}else{nx.style.left=pv.style.left=''}const was=pages.find(p=>p.classList.contains('on'));const nw=pages[n-1];
