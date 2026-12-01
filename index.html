@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gracielle Moreira — Interior design</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2F6;--ink:#0E0E0E;--ease:cubic-bezier(.76,0,.24,1);--out:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* ---------- carregamento ---------- */
+.ld-line{position:fixed;top:50%;z-index:5;font-size:clamp(18px,1.6vw,24px);font-weight:500;letter-spacing:-.02em;overflow:hidden;transform:translateY(-50%);transition:opacity .5s}
+.ld-line span{display:inline-block;transform:translateY(110%);animation:up .9s var(--out) forwards}
+.ld-left{right:calc(50% + 120px)} .ld-right{left:calc(50% + 120px)} /* perto das fotos (o leque chega a ~75px do centro) */ .ld-right span{animation-delay:.1s}
+.ld-tag{position:fixed;left:0;right:0;bottom:40px;z-index:5;text-align:center;font-size:clamp(15px,1.2vw,18px);font-weight:500;transition:opacity .5s}
+.ld-tag img{display:block;height:4.2em;width:auto;margin:0 auto 12px;filter:brightness(0)} /* símbolo preto centralizado acima da frase */
+.gone{opacity:0!important}
+@keyframes up{to{transform:none}}
+
+/* ---------- cartões: todo o movimento é feito pelo script (Web Animations) ---------- */
+.stack{position:fixed;inset:0;z-index:4;pointer-events:none}
+.card{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:0;border-radius:6px;overflow:hidden;opacity:0;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);transform:translate(-50%,-50%)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.ld-tag.slide{opacity:0;transform:translateX(-20px);transition:opacity .4s,transform .4s}
+.copy{transition-delay:.7s!important}
+
+/* ---------- tela final ---------- */
+.ui>*{opacity:0;transform:translateY(16px);transition:opacity .8s var(--out),transform .8s var(--out)}
+.ready .ui>*{opacity:1;transform:none}
+.ready .ui>*:nth-child(2){transition-delay:.08s}.ready .ui>*:nth-child(3){transition-delay:.16s}.ready .ui>*:nth-child(4){transition-delay:.24s}
+header{position:fixed;top:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:24px;padding:clamp(16px,2vw,28px) clamp(16px,2.5vw,40px)}
+.brand{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:24px;letter-spacing:-.01em;text-transform:uppercase}
+.brand sup{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border:1.5px solid currentColor;border-radius:50%;font-size:.7em;font-weight:700;letter-spacing:0;transform:translateY(-.55em)} /* nome centralizado com o símbolo; o ID continua no alto, como sobrescrito */
+.brand-sym{height:3.6em;width:auto;align-self:center;margin-left:12px;filter:brightness(0)} /* símbolo em preto ao lado do nome */
+.intro{max-width:400px;margin:40px 0 0;font-size:19px;line-height:1.35;font-weight:500}
+.copy{position:fixed;right:clamp(16px,2.5vw,40px);bottom:clamp(150px,19vw,290px);z-index:6;font-weight:700;font-size:clamp(16px,1.4vw,22px)}
+/* título na área livre à direita da pilha, alinhado com o © */
+.title{position:fixed;right:clamp(16px,2.5vw,40px);top:30%;z-index:6;margin:0;max-width:29vw;text-align:right;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:clamp(32px,4.2vw,68px)}
+.ready .ui>.title{transition-delay:.55s}
+/* FlowButton (21st.dev, @xubohuah, licença MIT), convertido de Tailwind para CSS puro */
+.title h2{margin:0;font:inherit;letter-spacing:inherit}
+.flow{position:relative;display:inline-flex;align-items:center;gap:4px;margin-top:32px;overflow:hidden;border-radius:100px;border:1.5px solid rgba(51,51,51,.4);background:transparent;padding:12px 32px;font:600 14px/20px 'Inter Tight',system-ui,sans-serif;letter-spacing:normal;color:#111;cursor:pointer;transition:all .6s cubic-bezier(.23,1,.32,1)}
+.flow:hover{border-color:transparent;color:#fff;border-radius:12px}
+.flow:active{transform:scale(.95)}
+.flow-a{position:absolute;width:16px;height:16px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;z-index:9;transition:all .8s cubic-bezier(.34,1.56,.64,1)}
+.flow-in{left:-25%}.flow:hover .flow-in{left:16px;stroke:#fff}
+.flow-out{right:16px}.flow:hover .flow-out{right:-25%;stroke:#fff}
+.flow-t{position:relative;z-index:1;transform:translateX(-12px);transition:all .8s ease-out}
+.flow:hover .flow-t{transform:translateX(12px)}
+.flow-c{position:absolute;top:50%;left:50%;width:16px;height:16px;transform:translate(-50%,-50%);background:#111;border-radius:50%;opacity:0;transition:all .8s cubic-bezier(.19,1,.22,1)}
+.flow:hover .flow-c{width:220px;height:220px;opacity:1}
+.flow:focus-visible{outline:2px solid #111;outline-offset:3px}
+/* Lever switch (21st.dev, @theutkarshmail), em CSS puro; só liga quando o botão é clicado */
+.cta{display:flex;align-items:center;justify-content:flex-end;gap:28px;margin-top:32px}
+.cta .flow{margin-top:0;font-size:17px;line-height:24px;padding:15px 40px}
+.cta .flow .flow-a{width:19px;height:19px}
+.cta .flow .flow-out{right:20px}.cta .flow:hover .flow-out{right:-25%}.cta .flow:hover .flow-in{left:20px}
+.cta .flow .flow-t{transform:translateX(-15px)}.cta .flow:hover .flow-t{transform:translateX(15px)}
+.cta .flow:hover .flow-c{width:280px;height:280px}
+.toggle-container{--knob-size:1.75em;justify-content:center;display:flex;position:relative;font-size:16px;margin-top:36px}
+.toggle-input{z-index:2;transform-origin:50% 4.75em;width:var(--knob-size);height:var(--knob-size);opacity:0;font:inherit;border-radius:50%;transition:transform .24s cubic-bezier(.65,1.35,.5,1);position:absolute;bottom:132.5%;transform:rotate(-25deg);pointer-events:none;margin:0}
+.toggle-input:checked{transform:rotate(25deg)}
+.toggle-handle-wrapper{z-index:1;width:200%;position:absolute;bottom:-135%;overflow:hidden;-webkit-mask-image:linear-gradient(#000 62.125%,transparent 50%);mask-image:linear-gradient(#000 62.125%,transparent 50%)}
+.toggle-handle{transform-origin:center bottom;flex-direction:column;align-items:center;transition:transform .24s cubic-bezier(.65,1.35,.5,1);display:flex;transform:rotate(-25deg)}
+.toggle-input:checked+.toggle-handle-wrapper>.toggle-handle{transform:rotate(25deg)}
+.toggle-handle-knob{z-index:1;width:var(--knob-size);height:var(--knob-size);background-image:radial-gradient(at 70% 30%,#fedee2 4%,#d63534 12%,#d63534 24%,#a81a1a 50%,#a81a1a 65%,#d63534 75%);border-radius:50%;transition:transform .24s cubic-bezier(.65,1.35,.5,1);position:relative}
+.toggle-input:checked+.toggle-handle-wrapper .toggle-handle-knob{transform:rotate(-90deg)}
+.toggle-handle-bar-wrapper{width:.5em;height:3em;position:relative}
+.toggle-handle-bar{top:calc(var(--knob-size)/2*-1);width:100%;height:calc(100% + var(--knob-size)/2);background-image:linear-gradient(90deg,#777475,#a4a4a4,#fff 45%,#fff 55%,#a4a4a4,#777475);background-position-x:.06125em;transition:background-position-x .24s cubic-bezier(.65,1.35,.5,1);position:absolute;left:0;box-shadow:inset 0 1em .25em rgba(0,0,0,.4)}
+.toggle-input:checked+.toggle-handle-wrapper .toggle-handle-bar{background-position-x:-.06125em}
+.toggle-base{background-color:#fff;background-image:linear-gradient(#fff,#d7d7d7);border-radius:3.125em;width:3.5em;height:1.125em;padding:.25em;position:relative;box-shadow:0 -.25em .5em #fff,0 .25em .5em #d7d7d7}
+.toggle-base-inside{border-radius:inherit;background-image:linear-gradient(#a6a6a6,#7d7d7d);width:100%;height:100%;position:relative;box-shadow:inset 0 .0625em rgba(255,255,255,.2),inset 0 -.03125em #fff,inset 0 -.0625em .25em rgba(0,0,0,.1)}
+.toggle-base-inside::after{content:"";top:0;left:0;border-radius:inherit;width:100%;height:100%;box-shadow:inherit;opacity:0;background-image:linear-gradient(#5ab054,#438c3c);transition:opacity .24s cubic-bezier(.65,1.35,.5,1);position:absolute}
+.toggle-input:checked~.toggle-base .toggle-base-inside::after{opacity:1}
+/* mergulho: o resto da página afasta e some; o moodboard vira slide em tela cheia (inteiro, sem cortar, sobre o bege dele) */
+/* "Voltar": o mesmo Flow Button, espelhado (setas para a esquerda), visível só no slide */
+.flow-back{position:fixed;left:clamp(16px,2.5vw,40px);top:clamp(16px,2vw,28px);z-index:31;margin:0;background:transparent;opacity:0;pointer-events:none;transition:all .6s cubic-bezier(.23,1,.32,1)}
+.dived .flow-back{opacity:1;pointer-events:auto}
+/* título do slide: mesma fonte, tamanho e posição de "Apresentação hall de entrada" */
+.slide-title{position:fixed;right:clamp(16px,2.5vw,40px);top:30%;z-index:31;margin:0;max-width:29vw;text-align:right;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:clamp(32px,4.2vw,68px);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .8s var(--out),transform .8s var(--out)}
+.dived .slide-title{opacity:1;transform:none}
+.next{position:fixed;left:min(calc(50vw + 40.01vh + 32px),calc(100vw - 72px));/* 40.01vh = half the moodboard width (1122/1402) */top:50%;z-index:31;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:1.5px solid rgba(51,51,51,.4);background:transparent;cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:all .6s cubic-bezier(.23,1,.32,1)}
+.next svg{width:22px;height:22px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.next:hover{background:#111}.next:hover svg{stroke:#fff}
+.dived .next{opacity:1;pointer-events:auto}
+/* páginas seguintes ao moodboard: imagem inteira sobre o bege, só as flechas */
+.page{position:fixed;inset:0;z-index:32;width:100%;height:100%;object-fit:contain;background:#ede6dc;opacity:0;pointer-events:none;transition:opacity .7s ease}
+.page.on{opacity:1;z-index:33}
+/* troca rápida: a foto que sai fica opaca por baixo da que entra, então o moodboard nunca aparece no meio */
+.page.under{opacity:1;z-index:32;transition:none}
+.page:not(.on):not(.under){z-index:31}
+.next,.prev{z-index:34}
+.prev{position:fixed;top:50%;margin-top:-28px;width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(51,51,51,.4);background:transparent;cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:all .6s cubic-bezier(.23,1,.32,1)}
+.prev svg{width:22px;height:22px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;scale:-1 1}
+.prev:hover{background:#111}.prev:hover svg{stroke:#fff}
+.paged .prev{opacity:1;pointer-events:auto}
+/* título da página 2: na faixa bege à direita da flecha; a fonte encolhe para "Resultado" caber sem invadir a foto */
+.page-title{--w:calc(50vw - var(--hw,66.7vh) - 32px);position:fixed;right:16px;top:20%;z-index:34;margin:0;width:var(--w);text-align:right;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:max(14px,min(96px,calc((50vw - 73.67vh - 32px) / 4.6)))/* tamanho fixo de todas as páginas = o da foto da fachada (1522x1033, a mais larga) */;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .8s var(--out),transform .8s var(--out)}
+.paged .page-title{opacity:1;transform:none}
+/* página de especificações: um material em cima, outro embaixo; título no lugar de "Moodboard" */
+.spec{display:grid;grid-template-rows:1fr 1fr;justify-content:center;gap:24px;padding:100px calc(29vw + 56px) 32px 104px} /* topo livre para o botão Voltar */
+.spec figure{margin:0;display:flex;flex-direction:column;gap:12px;min-height:0} /* nome embaixo da amostra: o bloco fica estreito e centraliza */
+.spec img{height:calc(100% - 64px);aspect-ratio:16/10;object-fit:cover;border-radius:6px;box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
+.spec figcaption{display:flex;align-items:baseline;gap:14px;font-size:clamp(18px,1.6vw,26px)}
+.spec figcaption span{font-size:.65em;opacity:.6}
+.spec-title{position:fixed;right:clamp(16px,2.5vw,40px);top:30%;z-index:34;margin:0;max-width:29vw;text-align:right;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-size:clamp(32px,4.2vw,68px);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .8s var(--out),transform .8s var(--out)}
+.specs .spec-title{opacity:1;transform:none}
+/* ===== página de contato: recriação do "Hero Section 44" (shadcn studio / @clevision, licença MIT) ===== */
+.contact{background:#fff;color:#0a0a0a;overflow:hidden auto;display:flex;justify-content:center;align-items:center;line-height:1.5}
+.contact.on{pointer-events:auto}
+.contacting .page-title,.contacting .next{opacity:0;pointer-events:none}
+.ct{position:relative;overflow-x:clip;width:100vw}
+.ct-in{padding:128px 0 96px}
+.ct-box{position:relative;max-width:1280px;margin:0 auto;padding:0 32px}
+/* foto da Gracielle na mesma moldura oval da dobra 7 do site dela (400x540, com os dois "+") */
+.ct-photo{position:absolute;right:32px;top:50%;transform:translateY(-50%);width:min(400px,28vw);aspect-ratio:400/540;margin:0}
+.ct-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.ct-photo::before,.ct-photo::after{content:'+';position:absolute;color:#1C1917;font-size:18px;font-weight:300}.ct-photo::before{right:-8px;top:24%}.ct-photo::after{left:-8px;bottom:10%}
+.ct-col{max-width:512px;display:flex;flex-direction:column;gap:24px}
+.ct-badge{display:inline-flex;align-items:center;gap:6px;height:34px;width:fit-content;padding:0 12px;border:1px solid #e5e5e5;border-radius:999px;background:#fff;color:#171717;font-size:14px;font-weight:500;line-height:1}
+.ct-dot{position:relative;display:inline-flex;width:8px;height:8px}
+.ct-dot i{position:absolute;inset:-2px;border-radius:50%;background:rgba(23,23,23,.4);opacity:.75;animation:ct-ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+.ct-dot b{position:relative;display:inline-flex;width:8px;height:8px;border-radius:50%;background:#171717}
+@keyframes ct-ping{75%,to{opacity:0;transform:scale(2)}}
+.ct h1{white-space:nowrap; /* saudação + "Eu sou Gracielle Moreira" numa linha só; a fonte encolhe com a tela */margin:0 0 8px;font-size:min(56px,4.6vw);font-weight:700;letter-spacing:-.025em;line-height:1.5}
+.ct-greet{display:inline-grid;overflow:hidden;vertical-align:bottom;margin-right:8px}
+.ct-greet>span{grid-area:1/1;white-space:nowrap}
+.ct-greet>.inv{visibility:hidden}
+.ct-greet>.w{display:inline-block}
+.ct-role{margin:0;color:#333;font-size:30px;font-weight:500;line-height:1.2}
+.ct-desc{margin:0 0 32px;max-width:672px;color:#737373;font-size:16px}
+.ct-btns{display:flex;align-items:center;gap:10px;padding-top:8px}
+/* contatos: botões redondos com os ícones oficiais (Simple Icons), preenchem de preto no hover */
+.ct-btns a{display:grid;place-items:center;width:44px;height:44px;border:1px solid #e5e5e5;border-radius:50%;color:#111;outline:none;transition:background-color .25s,border-color .25s}
+.ct-btns a img,.ct-btns a svg{width:20px;height:20px;transition:filter .25s}
+.ct-btns a:hover,.ct-btns a:focus-visible{background:#111;border-color:#111;color:#fff}
+.ct-btns a:hover img,.ct-btns a:focus-visible img{filter:invert(1)}
+.ct-btns a:focus-visible{box-shadow:0 0 0 3px rgba(161,161,161,.6)}
+.ct-mq{position:relative;max-width:1024px;margin:40px auto}
+.ct-fade{position:absolute;top:0;bottom:0;z-index:1;width:140px;pointer-events:none}
+.ct-fade.l{left:0;background:linear-gradient(to right,#fff,transparent)}.ct-fade.r{right:0;background:linear-gradient(to left,#fff,transparent)}
+.ct-mqv{width:100%;overflow:hidden}
+.ct-mqg{display:flex;gap:2rem;overflow:hidden;padding:12px}
+.ct-row{display:flex;flex-shrink:0;justify-content:space-around;gap:2rem;animation:ct-mq 25s linear infinite}
+@keyframes ct-mq{from{transform:translateX(0)}to{transform:translateX(calc(-100% - 2rem))}}
+.ct-row div{display:flex;width:64px;height:96px;flex-shrink:0;align-items:center;justify-content:center}
+.ct-row img{width:64px;height:96px;object-fit:contain;filter:brightness(0)} /* símbolo branco → preto */
+@media (prefers-reduced-motion:reduce){.ct-row,.ct-dot i{animation:none!important}}
+@media (max-width:1023px){.ct-photo{display:none}.ct h1{font-weight:600;line-height:1}.ct-role{font-size:24px}.ct-in{padding:64px 0}}
+@media (max-width:639px){.ct-role{font-size:20px}.ct-box{padding:0 16px}.ct-fade{width:64px}.ct-in{padding:80px 0 0}}
+/* hover = "selecionado": contorno e sombra mais funda, sem mover a amostra */
+.spec.on{pointer-events:auto}
+.spec img{outline:2px solid transparent;outline-offset:8px;transition:outline-color .35s ease,box-shadow .35s ease,filter .35s ease}
+.spec figure:hover img{outline-color:#111;box-shadow:0 28px 50px -18px rgba(0,0,0,.45);filter:brightness(1.04)}
+.specs .page-title{opacity:0;transform:translateY(16px)}
+.flow-back{z-index:34} /* sempre acima das páginas: trocar o z-index ao voltar fazia o botão sumir sob a foto que esmaece */
+.paged .slide-title{opacity:0;pointer-events:none}
+/* --hw = metade da largura da foto atual (definido no JS pela proporção dela; 66.7vh = foto 4:3) */
+.paged .next{left:min(calc(50vw + var(--hw,66.7vh) + 32px),calc(100vw - 72px))}
+.paged .prev{left:max(calc(50vw - var(--hw,66.7vh) - 88px),16px)}
+@media (max-width:760px){.slide-title{top:auto;bottom:24px;max-width:none;font-size:26px}}
+.flow-back .flow-a{scale:-1 1}
+/* versão grande do Voltar: tudo do Flow Button escalado ~1,5x */
+.flow-back{font-size:17px;line-height:24px;padding:15px 40px}
+.flow-back .flow-a{width:19px;height:19px}
+.flow-back .flow-out{right:20px}.flow-back:hover .flow-in{left:20px}
+.flow-back .flow-t{transform:translateX(-15px)}.flow-back:hover .flow-t{transform:translateX(15px)}
+.flow-back:hover .flow-c{width:280px;height:280px}
+.mood-slide{position:fixed;z-index:30;margin:0;object-fit:contain;background:#ede6dc;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
+.snap .toggle-container *,.snap .toggle-container *::before,.snap .toggle-container *::after{transition:none!important}
+.dive .ui{transition:opacity .6s ease;opacity:0} /* só opacidade: transform aqui deslocaria os filhos fixos */
+.dive .giant,.dive .stack{transition:opacity .9s ease,transform 1.4s cubic-bezier(.76,0,.24,1);opacity:0;transform:scale(1.25)}
+.giant{position:fixed;left:0;right:0;bottom:5vh;overflow:hidden;/* esconde o nome enquanto ele está "abaixo" da caixa, no carregamento */z-index:3;margin:0;text-align:center;white-space:nowrap;font-weight:700;letter-spacing:-.06em;line-height:1;font-size:clamp(70px,15.5vw,250px)}
+.giant span{display:inline-block;transform:translateY(100%);transition:transform 1.2s var(--out)}
+.ready .giant span{transform:none}
+/* "ID" num círculo no lugar do ®, do mesmo tamanho que o ® tinha */
+/* "ID" no lugar do ®: preso no canto de cima da palavra, na altura do topo das letras (não depende da linha de base da fonte) */
+.giant span{position:relative;padding-right:.5em}
+.giant .id{position:absolute;right:0;top:.1em;display:grid;place-items:center;font-size:.2em;width:2.3em;height:2.3em;border:.22em solid currentColor;border-radius:50%;font-style:normal;line-height:1;letter-spacing:-.02em}
+@media (max-width:760px){
+  .title{max-width:none;left:16px;right:16px;top:280px;bottom:auto;text-align:left;font-size:26px}
+  .cta{justify-content:flex-start}
+  header{grid-template-columns:1fr auto}
+
+
+  .ld-line{top:auto}.ld-left{top:20%;left:0;right:0;text-align:center}.ld-right{bottom:20%;left:0;right:0;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+
+/* ===== celular: flechas numa barra embaixo, título no meio delas, conteúdo entre o Voltar e a barra ===== */
+@media (max-width:760px){
+  .next,.prev{top:auto;bottom:20px;margin-top:0;width:52px;height:52px}
+  .next{left:auto!important;right:16px}.prev{left:16px!important}
+  .slide-title,.page-title,.spec-title{top:auto;bottom:20px;left:80px;right:80px;width:auto;max-width:none;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:22px;line-height:1.1}
+  .spec{grid-template-rows:auto auto;align-content:center;gap:28px;padding:88px 16px 96px}
+  .spec figure{align-items:stretch}
+  .spec img{width:100%;height:auto;max-height:calc((100vh - 280px) / 2)}
+  .spec figcaption{justify-content:center;font-size:18px}
+  .contact{align-items:safe center}
+  .ct{padding-bottom:88px}
+  .ct h1{font-size:5.3vw}
+}
+</style>
+</head>
+<body>
+<div class="ld-line ld-left"><span>Espaços que</span></div>
+<div class="ld-line ld-right"><span>contam histórias.</span></div>
+<div class="ld-tag"><img src="logo-simbolo-branco.png" alt="">Design de interiores em Curitiba</div>
+
+<div class="stack" aria-hidden="true">
+  <div class="card"><img src="img/hall/02.webp" alt=""></div>
+  <div class="card"><img src="img/hall/05.webp" alt=""></div>
+  <div class="card"><img src="img/hall/13.webp" alt=""></div>
+  <div class="card"><img src="img/hall/moodboard.webp" alt=""></div><!-- moodboard na frente: suspense antes do projeto -->
+</div>
+
+<div class="ui">
+  <header>
+    <div><a class="brand" href="#">Gracielle Moreira<sup>ID</sup><img class="brand-sym" src="logo-simbolo-branco.png" alt=""></a>
+      <p class="intro"><b>Gracielle Moreira</b> é uma designer de interiores que desenha residências e espaços corporativos em Curitiba.</p></div>
+  </header>
+  <div class="title"><h2>Apresentação hall de entrada</h2>
+    <div class="cta">
+    <button class="flow" type="button">
+      <svg class="flow-a flow-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      <span class="flow-t">Iniciar a apresentação</span>
+      <span class="flow-c" aria-hidden="true"></span>
+      <svg class="flow-a flow-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+      <div class="toggle-container" aria-hidden="true"><input class="toggle-input" type="checkbox" tabindex="-1"><div class="toggle-handle-wrapper"><div class="toggle-handle"><div class="toggle-handle-knob"></div><div class="toggle-handle-bar-wrapper"><div class="toggle-handle-bar"></div></div></div></div><div class="toggle-base"><div class="toggle-base-inside"></div></div></div>
+    </div>
+  </div>
+  <div class="copy">© 2010-26</div>
+</div>
+<h1 class="giant"><span>Gracielle<i class="id">ID</i></span></h1>
+
+<h2 class="slide-title">Moodboard</h2>
+<button class="next" type="button" aria-label="Próxima página"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<img class="page" src="img/hall/p2.webp" alt="Hall de entrada com poltronas, pilar em madeira e elevador">
+<img class="page" src="img/hall/p3.webp" alt="Duas poltronas e mesa lateral diante do painel de madeira">
+<img class="page" src="img/hall/p4.webp" alt="Poltronas junto ao painel de madeira e à grade de ferro da fachada">
+<img class="page" src="img/hall/p5.webp" alt="Recepção com balcão branco, grade de ferro na entrada e poltronas">
+<img class="page" src="img/hall/p6.webp" alt="Balcão da portaria com cadeira, monitores e grade de ferro ao fundo">
+<img class="page" src="img/hall/p7.webp" alt="Bancada da portaria com dois monitores e poltronas ao fundo">
+<img class="page" src="img/hall/p8.webp" alt="Posto da portaria com cadeira, dois monitores e elevador ao fundo">
+<img class="page" src="img/hall/p9.webp" alt="Balcão da recepção iluminado, armário branco e elevador ao fundo">
+<img class="page" src="img/hall/p10.webp" alt="Armário branco com ripas de madeira, painel e balcão da recepção">
+<img class="page" src="img/hall/p11.webp" alt="Poltronas diante do painel de madeira, pilar com quadro e vaso ao fundo">
+<img class="page" src="img/hall/p12.webp" alt="Armário branco com ripas, espelho com aparador e elevador ao lado">
+<img class="page" src="img/hall/p13.webp" alt="Pilar de madeira com quadro, três vasos e porta do elevador">
+<img class="page" src="img/hall/p14.webp" alt="Aparador com espelho, ripas iluminadas e armário branco">
+<img class="page" src="img/hall/p15.webp" alt="Armário branco entre painéis de madeira, balcão da recepção à direita">
+<img class="page" src="img/hall/p16.webp" alt="Armário aberto com escaninhos entre painéis de madeira, balcão à direita">
+<img class="page" src="img/hall/p17.webp" alt="Fachada com grades de ferro e o hall iluminado visto de fora">
+<div class="page spec" data-hw="100vw">
+  <figure><img src="img/hall/mdf-beige.webp" alt="Amostra do MDF Beige Matt"><figcaption><b>MDF Beige Matt</b><span>Arauco · textura Matt</span></figcaption></figure>
+  <figure><img src="img/hall/mdf-jequitiba.webp" alt="Amostra do MDF Jequitibá"><figcaption><b>MDF Jequitibá</b><span>Arauco · padrão madeirado</span></figcaption></figure>
+</div>
+<div class="page contact" data-hw="100vw">
+  <section class="ct">
+    <div class="ct-in"><div class="ct-box"><div class="ct-col">
+      <span class="ct-badge"><span class="ct-dot" aria-hidden="true"><i></i><b></b></span>Mantenha contato</span>
+      <h1><span class="ct-greet" aria-hidden="true"><span class="inv">Olá</span><span class="inv">Hola</span><span class="inv">Hello</span><span class="inv">你好</span><span class="w">Olá</span></span>Eu sou Gracielle Moreira</h1>
+      <p class="ct-role">Designer de Interiores</p>
+      <p class="ct-desc">Há mais de 15 anos desenhando residências e espaços corporativos em Curitiba. Cuido de cada etapa, do primeiro esboço em 3D ao projeto técnico detalhado, da curadoria de materiais ao acompanhamento da obra.</p>
+      <div class="ct-btns"><a href="https://wa.me/5541999763820" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/whatsapp.svg" alt=""></a><a href="https://www.instagram.com/graciellemoreira_id/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/instagram.svg" alt=""></a><a href="https://www.facebook.com/graciellemoreiraid" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/facebook.svg" alt=""></a><a href="mailto:hello@graciellemoreira.com" aria-label="Gmail" title="Gmail"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/gmail.svg" alt=""></a><a href="https://www.graciellemoreira.com" aria-label="Website" title="Website" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a></div>
+    </div><figure class="ct-photo"><img src="img/gracielle.jpg" alt="Gracielle Moreira"></figure></div></div>
+    <div class="ct-mq"><div class="ct-fade l"></div><div class="ct-fade r"></div><div class="ct-mqv"><div class="ct-mqg" role="group" aria-label="Símbolo Gracielle Moreira"></div></div></div>
+  </section>
+</div>
+<h2 class="page-title">Resultado esperado</h2>
+<h2 class="spec-title">Especificações</h2>
+<button class="prev" type="button" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="flow flow-back" type="button">
+  <svg class="flow-a flow-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  <span class="flow-t">Voltar</span>
+  <span class="flow-c" aria-hidden="true"></span>
+  <svg class="flow-a flow-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</button>
+<script>
+// clique: a alavanca liga, ~0,5s depois a página "mergulha" no moodboard da frente até ele ocupar a tela como um slide
+// "Voltar" faz o caminho inverso e devolve a tela inicial (sem repetir o carregamento)
+let diving=false, dive=null;
+const lever=document.querySelector('.toggle-input'), back=document.querySelector('.flow-back');
+document.querySelector('.flow').addEventListener('click',()=>{
+  lever.checked=true;
+  if(diving)return; diving=true;
+  setTimeout(()=>{
+    const card=[...document.querySelectorAll('.card')].pop(), r=card.getBoundingClientRect();
+    const sl=document.createElement('img'); sl.className='mood-slide'; sl.alt='Moodboard do lobby residencial'; sl.src=card.querySelector('img').src;
+    document.body.append(sl); card.style.visibility='hidden'; document.body.classList.add('dive');
+    const a=sl.animate([
+      {left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'14px',transform:'rotate(2deg)'},
+      {left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px',borderRadius:'0px',transform:'rotate(0deg)'}
+    ],{duration:1400,easing:'cubic-bezier(.76,0,.24,1)',fill:'forwards'});
+    dive={sl,card,a};
+    a.finished.then(()=>document.body.classList.add('dived'));
+  },500);
+});
+back.addEventListener('click',()=>{
+  if(!dive||!document.body.classList.contains('dived'))return;
+  show(0); // "Voltar" sai de qualquer página direto para a tela inicial
+  // desliga a alavanca na hora, sem animação: ao reaparecer a tela inicial ela já está desligada
+  document.body.classList.add('snap'); lever.checked=false; lever.offsetWidth; requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('snap')));
+  const {sl,card,a}=dive;
+  document.body.classList.remove('dived','dive');
+  a.reverse();
+  a.finished.then(()=>{card.style.visibility='';sl.remove();dive=null;diving=false});
+});
+// flechas: moodboard (0) ↔ páginas seguintes
+const pages=[...document.querySelectorAll('.page')]; let cur=0;
+const show=n=>{cur=n;const im=pages[n-1];if(im&&im.dataset.hw)document.body.style.setProperty('--hw',im.dataset.hw);else if(im&&im.naturalWidth)document.body.style.setProperty('--hw',im.naturalWidth/im.naturalHeight*50+'vh');document.body.classList.toggle('specs',!!im&&im.classList.contains('spec'));document.body.classList.toggle('contacting',!!im&&im.classList.contains('contact'));document.dispatchEvent(new CustomEvent('pagechange',{detail:im}));
+  // especificações: flechas coladas nas amostras (a 32px), como nas fotos
+  const nx=document.querySelector('.next'),pv=document.querySelector('.prev');
+  if(im&&im.classList.contains('spec')){const r=im.querySelector('img').getBoundingClientRect();nx.style.left=Math.min(r.right+32,innerWidth-72)+'px';pv.style.left=Math.max(r.left-88,16)+'px'}else{nx.style.left=pv.style.left=''}const was=pages.find(p=>p.classList.contains('on'));const nw=pages[n-1];
+  // a foto que entra sempre parte do transparente: se ela estava opaca por baixo (ida e volta), o esmaecimento sumia
+  if(nw&&nw!==was){nw.classList.remove('under');nw.style.transition='none';nw.style.opacity='0';nw.offsetWidth;nw.style.transition=nw.style.opacity=''}
+  pages.forEach((p,i)=>{p.classList.toggle('under',n>0&&p===was&&i!==n-1);p.classList.toggle('on',i===n-1)});document.body.classList.toggle('paged',n>0)};
+document.querySelector('.next').addEventListener('click',()=>{if(cur<pages.length)show(cur+1)});
+document.querySelector('.prev').addEventListener('click',()=>{if(cur>0)show(cur-1)});
+// Tempos medidos na entrada do Halden (1440x900): empilha → leque → coluna → pilha final → interface
+const cards=[...document.querySelectorAll('.card')], front=cards[cards.length-1].querySelector('img'), wait=ms=>new Promise(r=>setTimeout(r,ms));
+const io='cubic-bezier(.76,0,.24,1)', S=90; // S = lado do quadradinho
+const go=(el,f,ms)=>el.animate(f,{duration:ms,easing:io,fill:'forwards'}).finished;
+const pose=(x,y,w,h,r=0)=>({width:w+'px',height:h+'px',transform:`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) rotate(${r}deg)`});
+(async()=>{
+  // 1) quadradinhos sobem e se empilham no centro; a foto da frente fica trocando
+  cards.forEach((c,i)=>c.animate([{opacity:0,...pose(0,40+i*8,S,S)},{opacity:1,...pose(0,0,S,S)}],{duration:800,delay:i*80,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'}));
+  // a foto da frente passa por todas as imagens do hall e termina no moodboard
+  const srcs=Array.from({length:16},(_,i)=>`img/hall/${String(i+1).padStart(2,'0')}.webp`), last=front.src; let k=0;
+  srcs.forEach(s=>new Image().src=s);
+  const cyc=setInterval(()=>front.src=srcs[k++%srcs.length],100);
+  await wait(1700); clearInterval(cyc); front.src=last;
+  // 2) leque para cima: cada cartão maior e mais alto que o de trás
+  await Promise.all(cards.map((c,i)=>{const s=S*(1.11+i*.16);return go(c,[pose(0,-i*28-(s-S)/2,s,s)],600)}));
+  await wait(300); document.querySelector('.ld-tag').classList.add('slide');
+  // 3) separam numa coluna
+  await wait(300);
+  await Promise.all(cards.map((c,i)=>go(c,[pose(0,(i-(cards.length-1)/2)*111,101,101)],650)));
+  // 4) a coluna vira a pilha de retratos tortos; frase some, menu e nome entram
+  await wait(350);
+  document.querySelectorAll('.ld-line').forEach(e=>e.classList.add('gone'));
+  const fin=[[-6,32,346,432,-5],[-35,15,389,466,6],[34,4,382,460,-3],[8,-14,360,444,2]]; // x,y,largura,altura,giro (cartão da frente por último)
+  const g=document.querySelector(".giant span"), gTop=g.parentElement.getBoundingClientRect().top, gH=g.offsetHeight;
+  // a pilha (com giro) ocupa ~260px acima e ~290px abaixo do centro em escala 1; ela cabe entre 110px do topo e 60px acima das letras do nome
+  const floor=gTop+gH*.2-60, sc=Math.min(1,innerWidth/1440,(floor-110)/550);
+  const dy=floor-290*sc-innerHeight/2;
+  setTimeout(()=>document.body.classList.add('ready'),400);
+  await Promise.all(cards.map((c,i)=>{const [x,y,w,h,r]=fin[i];return go(c,[pose(x*sc,y*sc+dy,w*sc,h*sc,r)],900)}));
+})();
+</script>
+<script>
+// Página de contato — recriação em JS puro do Hero Section 44 (shadcn studio, MIT): saudação e faixa de logos
+const page=document.querySelector('.contact');
+// faixa de logos: 4 cópias da lista, cada uma rolando 25s
+const logos=Array(20).fill('logo-simbolo-branco.png'); // símbolo da Gracielle em todos os quadrinhos
+page.querySelector('.ct-mqg').innerHTML=Array.from({length:4},(_,k)=>`<div class="ct-row"${k?' aria-hidden="true"':''}>${logos.map((u,i)=>`<div><img src="${u}" alt="${k||i?'':'Símbolo Gracielle Moreira'}" loading="lazy"></div>`).join('')}</div>`).join('');
+// saudação: troca a cada 2,2s; a nova sobe de baixo, a antiga sai por cima (0,5s easeInOut)
+const greets=['Olá','Hola','Hello','你好'], box=page.querySelector('.ct-greet'); let gi=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(()=>{
+  const old=box.querySelector('.w:last-child'); gi=(gi+1)%greets.length;
+  const nw=document.createElement('span'); nw.className='w'; nw.textContent=greets[gi]; box.append(nw);
+  const o={duration:500,easing:'ease-in-out',fill:'forwards'};
+  nw.animate([{transform:'translateY(100%)',opacity:0},{transform:'translateY(0)',opacity:1}],o);
+  old.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-100%)',opacity:0}],o).finished.then(()=>old.remove());
+},2200);
+
+</script>
+</body>
+</html>
